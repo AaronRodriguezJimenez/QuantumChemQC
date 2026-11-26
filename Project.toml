@@ -1,7 +1,7 @@
 name = "QuantumChemQC"
 uuid = "35ff3bc5-b708-421f-922e-cc5716ace150"
-authors = ["aaronrodriguez <aarodjim@gmail.com>"]
 version = "0.1.0"
+authors = ["aaronrodriguez <aarodjim@gmail.com>"]
 
 [deps]
 BenchmarkTools = "6e4b80f9-dd63-53aa-95a3-0cdb28fa8baf"
@@ -19,6 +19,9 @@ Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
 SpecialFunctions = "276daf66-3868-5448-9aa4-cd146d93841b"
 StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
 Tullio = "bc48ee85-29a4-5162-ae0b-a64e1601d4bc"
+
+[sources]
+PauliOperators = {rev = "main", url = "https://github.com/nmayhall/PauliOperators.jl.git"}
 
 [compat]
 BenchmarkTools = "1.8.0"

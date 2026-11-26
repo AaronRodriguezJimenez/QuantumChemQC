@@ -2,10 +2,10 @@
 PAULI CORRELATION CALCULATION SUMMARY
 ============================================================
 Run name:                    h2_RHF
-Timestamp:                   2026-08-20T18:07:01
-Julia version:               1.11.9
+Timestamp:                   2026-11-26T16:18:35
+Julia version:               1.13.3
 PauliOperators version:      3.1.0
-Plots version:               1.41.6
+Plots version:               1.41.9
 
 CORRELATION DEFINITION
   C(t) = <psi | A B(t) | psi>
@@ -48,8 +48,8 @@ PAULI PROPAGATION / PRUNING
                                it is not a rigorous bound on later propagated error
 
 COMPUTATIONAL COST
-  Elapsed time (s):             0.005090
-  Allocated memory (MiB):       0.233
+  Elapsed time (s):             0.003336
+  Allocated memory (MiB):       0.224
   GC time (s):                  0.000000
   Initial propagated terms:     4
   Final propagated terms:       32
@@ -65,12 +65,12 @@ FINAL CORRELATION
   Im accumulated correction:    2.9117991983421132e-04
 
 USER METADATA
-  Hamiltonian file: /home/aaron/VCS_projects/QuantumChemQC/tests/h2-RHF_test_ham.npz
+  Hamiltonian file: /home/investigator/VisualStudioCodeProjects/QuantumChemQC/tests/h2-RHF_test_ham.npz
   Operator: T2->4
   Reference state: 1100
 
 OUTPUT FILES
-  Numerical data:              /home/aaron/VCS_projects/QuantumChemQC/tests/correlation_output/h2_RHF_correlation.txt
-  Correlation plot:            /home/aaron/VCS_projects/QuantumChemQC/tests/correlation_output/h2_RHF_correlation.pdf
-  Summary:                     /home/aaron/VCS_projects/QuantumChemQC/tests/correlation_output/h2_RHF_summary.txt
+  Numerical data:              /home/investigator/VisualStudioCodeProjects/QuantumChemQC/tests/correlation_output/h2_RHF_correlation.txt
+  Correlation plot:            /home/investigator/VisualStudioCodeProjects/QuantumChemQC/tests/correlation_output/h2_RHF_correlation.pdf
+  Summary:                     /home/investigator/VisualStudioCodeProjects/QuantumChemQC/tests/correlation_output/h2_RHF_summary.txt
 ============================================================
