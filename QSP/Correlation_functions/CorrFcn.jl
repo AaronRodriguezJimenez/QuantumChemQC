@@ -821,7 +821,7 @@ using PauliOperators
 #data_path = "/home/aaron/PycharmProjects/pyQCTools/QSP/small_molecules/H2_integrals/H2-RHF_sto-3g_integrals.npz" #H2-6-31G
 #data_path = "/home/aaron/PycharmProjects/pyQCTools/QSP/small_molecules/H2_integrals/H2-RHF_6-31g_integrals.npz" #H2-6-31G
 #data_path = "/home/aaron/PycharmProjects/pyQCTools/QSP/small_molecules/H2_integrals/H2-RHF_cc-pvdz_integrals.npz" #H2-cc-pVDZ
-data_path = "/home/aaron/PycharmProjects/pyQCTools/QSP/small_molecules/H2_integrals/H2-RHF_AS_6-31g_2_2_integrals.npz" #H2-6-31g AS 2_2
+#data_path = "/home/aaron/PycharmProjects/pyQCTools/QSP/small_molecules/H2_integrals/H2-RHF_AS_6-31g_2_2_integrals.npz" #H2-6-31g AS 2_2
 #data_path = "/home/aaron/PycharmProjects/pyQCTools/QSP/small_molecules/H2_integrals/H2-RHF_AS_cc-pvdz_2_2_integrals.npz" #H2-cc-pvdz AS 2_2
 #data_path = "/home/aaron/PycharmProjects/pyQCTools/QSP/small_molecules/H2_integrals/H2-RHF_AS_cc-pvdz_3_2_integrals.npz" #H2-cc-pvdz AS 3_2
 #data_path = "/home/aaron/PycharmProjects/pyQCTools/QSP/small_molecules/H2_integrals/H2-RHF_AS_cc-pvdz_4_2_integrals.npz" #H2-cc-pvdz AS 4_2
@@ -831,6 +831,9 @@ data_path = "/home/aaron/PycharmProjects/pyQCTools/QSP/small_molecules/H2_integr
 #data_path = "/home/aaron/PycharmProjects/pyQCTools/QSP/small_molecules/H2_integrals/H2-RHF_AS_cc-pvdz_8_2_integrals.npz" #H2-cc-pvdz AS 8_2
 #data_path = "/home/aaron/PycharmProjects/pyQCTools/QSP/small_molecules/H2_integrals/H2-RHF_AS_cc-pvdz_9_2_integrals.npz" #H2-cc-pvdz AS 9_2
 #data_path = "/home/aaron/PycharmProjects/pyQCTools/QSP/small_molecules/H2_integrals/H2-RHF_AS_cc-pvdz_10_2_integrals.npz" #H2-cc-pvdz AS 10_2
+#data_path = "/home/aaron/PycharmProjects/pyQCTools/QSP/small_molecules/H2_integrals/H2-RHF_AS_loc_cc-pvdz_2_2_integrals.npz" #H2-cc-pvdz AS 6_2
+#data_path = "/home/aaron/PycharmProjects/pyQCTools/QSP/small_molecules/H2_integrals/H2-RHF_AS_loc_cc-pvdz_6_2_integrals.npz" #H2-cc-pvdz AS 6_2
+data_path = "/home/aaron/PycharmProjects/pyQCTools/QSP/small_molecules/H2_integrals/H2-RHF_AS_loc_cc-pvdz_10_2_integrals.npz" #H2-cc-pvdz AS 6_2
 
 data = npzread(data_path)
 Norbs = size(data["h1e"], 1)
@@ -857,8 +860,8 @@ coeff_clip!(O, 1e-6)
 println("Excitation operator")
 display(O)
 
-hf_string = "1"^2 * "0"^2 #HF-STO-3G
 #hf_string = "1"^2 * "0"^6 #HF-6-31g
+#hf_string = "1"^2 * "0"^2 #HF-STO-3G
 #hf_string = "1"^2 * "0"^4 #HF-AS 3_2
 #hf_string = "1"^2 * "0"^6 #HF-AS 4_2
 #hf_string = "1"^2 * "0"^8 #HF-AS 5_2
@@ -866,13 +869,13 @@ hf_string = "1"^2 * "0"^2 #HF-STO-3G
 #hf_string = "1"^2 * "0"^12 #HF-AS 7_2
 #hf_string = "1"^2 * "0"^14 #HF-AS 8_2
 #hf_string = "1"^2 * "0"^16 #HF-AS 9_2
-#hf_string = "1"^2 * "0"^18 #HF-AS 10_2
+hf_string = "1"^2 * "0"^18 #HF-AS 10_2
 
 println("HF string length: ", length(hf_string))
 
 ket, _ = QuantumChemQC.string_to_ket(hf_string)
 cutoff = 0.0001
-calc_name = "H2_AS_2_2_6-31g"
+calc_name = "H2_AS_loc_10_2_ccpvdz"
 
 result = run_correlation_calculation(
        H,

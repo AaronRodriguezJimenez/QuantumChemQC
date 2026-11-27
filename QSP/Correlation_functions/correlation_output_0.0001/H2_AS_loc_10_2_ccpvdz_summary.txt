@@ -1,0 +1,76 @@
+============================================================
+PAULI CORRELATION CALCULATION SUMMARY
+============================================================
+Run name:                    H2_AS_loc_10_2_ccpvdz
+Timestamp:                   2026-09-29T18:00:43
+Julia version:               1.11.9
+PauliOperators version:      3.1.0
+Plots version:               1.41.6
+
+CORRELATION DEFINITION
+  C(t) = <psi | A B(t) | psi>
+  B(t) is evolved in the Heisenberg picture.
+  The default call uses A = B = O.
+  Reference ket type:        Ket{20}
+
+SPARSE REPRESENTATION
+  Hamiltonian representation: SparsePauliVector{20, UInt64, Float64}
+  Initial B representation:   SparsePauliVector{20, UInt64, Float64}
+  Left A representation:      SparsePauliVector{20, UInt64, Float64}
+  Hamiltonian terms:           4383
+  Initial B terms:             2
+  Left A terms:                2
+  SPV capacity factor:         2.0
+  Requested coefficient type: Float64
+  Hamiltonian imag tolerance:  1.0e-10
+  Final SPV integrity check:   true
+
+TIME EVOLUTION
+  Total time:                  50
+  Number of output intervals:  500
+  dt per output interval:      0.1
+  Trotter order:               1
+  Trotter substeps/interval:   1
+  Rotations per interval:      4383
+  Total rotations:             2191500
+
+PAULI PROPAGATION / PRUNING
+  Active components:           coefficient
+  Strategy type:               CoeffTruncation
+  Coefficient threshold:       1.000000e-04
+  Maximum Pauli weight:        disabled
+  Maximum Majorana weight:     disabled
+  Majorana convention:         Jordan-Wigner ordering of the Pauli string
+  Sparse evolution window:     1
+  Pruning correction tracked:  true
+  Correction convention:       C_corrected = C_raw - sum(C_after - C_before)
+  Correction scope:            removes the direct measured change at pruning events;
+                               it is not a rigorous bound on later propagated error
+
+COMPUTATIONAL COST
+  Elapsed time (s):             3925.929589
+  Allocated memory (MiB):       131.667
+  GC time (s):                  0.225747
+  Initial propagated terms:     2
+  Final propagated terms:       1589
+  Max sampled terms:            110788
+
+FINAL CORRELATION
+  Re C(tmax):                   -4.2310540014398619e+00
+  Im C(tmax):                   1.1147430522098588e+01
+  |C(tmax)|:                    1.1923381450247890e+01
+  Re raw C(tmax):               9.3270338723592056e-02
+  Im raw C(tmax):               2.3925767315283019e-03
+  Re accumulated correction:    4.3243243401634537e+00
+  Im accumulated correction:    -1.1145037945367060e+01
+
+USER METADATA
+  Hamiltonian file: /home/aaron/PycharmProjects/pyQCTools/QSP/small_molecules/H2_integrals/H2-RHF_AS_loc_cc-pvdz_10_2_integrals.npz
+  Operator: T a-HOMO-> a-LUMO
+  Reference state: 1100
+
+OUTPUT FILES
+  Numerical data:              /home/aaron/VCS_projects/QuantumChemQC/QSP/Correlation_functions/correlation_output_0.0001/H2_AS_loc_10_2_ccpvdz_correlation.txt
+  Correlation plot:            /home/aaron/VCS_projects/QuantumChemQC/QSP/Correlation_functions/correlation_output_0.0001/H2_AS_loc_10_2_ccpvdz_correlation.pdf
+  Summary:                     /home/aaron/VCS_projects/QuantumChemQC/QSP/Correlation_functions/correlation_output_0.0001/H2_AS_loc_10_2_ccpvdz_summary.txt
+============================================================
