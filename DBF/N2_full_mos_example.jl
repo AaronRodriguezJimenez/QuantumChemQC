@@ -24,42 +24,31 @@ function get_H_N(path::String)
     return H, Norbs
 end
 
-#- - - Helpers for getting the occupation from bitstring - - - -
-# return 0 or 1 for bit i (1-based indexing, i in 1:N)
-get_bit(k::Union{Ket{N}, Bra{N}}, i::Integer) where N = Int((k.v >> (i-1)) & Int128(1))
-
-# return a Vector{Int} of indices where the bit is 1 (1-based)
-function get_on_bits(v::Int128)
-    out = Int[]
-    w = v
-    pos = 1
-    while w != 0
-        if (w & Int128(1)) != 0
-            push!(out, pos)
-        end
-        w >>= 1
-        pos += 1
-    end
-    return out
+function get_occ_vector(ket::Ket{N}) where N
+    return [(ket.v >> (i-1)) & 1 for i in 1:N]
 end
 
-# occupation vector of length N (Int elements 0/1)
-function occvec(k::Union{Ket{N}, Bra{N}}) where N
-    [ get_bit(k, i) for i in 1:N ]
+function occupied_qubits(ket::Ket{N}) where N
+    return findall(i -> ((ket.v >> (i-1)) & 1) == 1, 1:N)
 end
 
 # Now use DBF to compute ground state energy
-function dbf_gstate(H, N)
+function dbf_gstate(H::PauliSum{N, T}, ket::Ket{N}) where {N,T}
 
-    Nparticles = 16 # total electrons in molecule
-    ket, occ = DBF.particle_ket(N, Nparticles, 0.0; mode=:first)
-    
-    #kidx = argmin([real(expectation_value(H,Ket{N}(ψi))) for ψi in 1:2^N])
-    #ket = Ket{N}(kidx)
-    #occ = occvec(ket)
+    # = = = DBF parameters = = = 
+    max_iter=200
+    conv_thresh=1e-10
+    operator_truncation = CoeffTruncation(1e-6)
+    gradient_truncation = CoeffTruncation(1e-8)
+    energy_lowering_thresh=1e-10
+    max_rots_per_grad=1
     
     println("Initial state:")
     display(ket)
+    e1 = expectation_value(H,ket)
+    @printf(" Reference = %12.8f\n", e1)
+
+    occ = get_occ_vector(ket)
 
     # Transform H to make |000> the most stable bitstring
     for i in 1:N
@@ -69,42 +58,50 @@ function dbf_gstate(H, N)
     end
 
     H0 = deepcopy(H)
-    #Hmat = Matrix(H)
-    #evals = eigvals(Hmat)
-    #@show minimum(evals)
 
-    ψ = Ket([0 for i in 1:N])
-    display(ψ)
-
-    e1 = expectation_value(H,ψ)
+    e1 = expectation_value(H,ket)
     @printf(" Reference = %12.8f\n", e1)
 
-    g = Vector{PauliBasis{N}}([]) 
-    θ = Vector{Float64}([]) 
-
-    println("\n ########################")
-    res = DBF.dbf_groundstate(H0, ψ,
-                     max_iter=400, conv_thresh=1e-4, 
-                    evolve_coeff_thresh=1e-4,
-                    grad_coeff_thresh=1e-10,
-                    energy_lowering_thresh=1e-10)                         
+    println("\n ########### Beginning of vDBF calculation #############")
+    res = DBF.dbf_groundstate(H0, ket,
+                    max_iter=max_iter,
+                    conv_thresh= conv_thresh, 
+                    operator_truncation = operator_truncation,
+                    gradient_truncation = gradient_truncation,
+                    energy_lowering_thresh= energy_lowering_thresh,
+                    max_rots_per_grad = max_rots_per_grad,
+                    n_body=1
+                    )                        
     
     H = res["hamiltonian"]
-    gi = res["generators"]
-    θi = res["angles"]    
 
-    e2 = real(expectation_value(H,ψ))
+    e2 = real(expectation_value(H, ket))
+
+    #- - - Get Calculation Details
+    println("\n===============================")
+    println("= = = DBF Parameters = = =")
+    println("max_iter : ", max_iter) 
+    println("conv_thresh : ",conv_thresh)
+    println("operator_truncation : ", operator_truncation)
+    println("gradient_truncation : ", gradient_truncation)
+    println("energy_lowering_thresh : ", energy_lowering_thresh)
+
+    println("Number of qubits: ", N)
+    println("Input Hamiltonian #terms: ", length(H))
+
+    # Initial energy
+    println("\n===============================")
+    println("\n Initial energy:", e1)
+    println("Initial state:")
+    display(ket)
+    println("Occuation vector: ", occ)
     @printf("<H> = %12.8f <U'HU> = %12.8f \n", e1, e2)
-
-    # Diplay evolved Hamiltonian
-    #println("\n Evolved Hamiltonian:")
-    #display(H)
                     
     return
 end
 
-filepath = filepath = joinpath(@__DIR__, "1.1_integrals.npz")
 
+filepath = joinpath(@__DIR__,"N2-RHF_STO-3G_integrals.npz")
 H, N_orbs = get_H_N(filepath)
 
 display(H)
@@ -112,7 +109,12 @@ println("Number of qubits: ", 2*N_orbs)
 println("Input Hamiltonian #terms: ", length(H))
 
 # Initial energy
-hf_string = "1"^N_orbs * "0"^N_orbs #Interveleaved bitstring for closed-shell singlet
+# Interleaved ordering (block=false): qubits (2p-1, 2p) = (alpha, beta) of spatial orbital p.
+# Closed-shell RHF occupies the lowest N_electrons/2 spatial orbitals, i.e. the first N_electrons qubits.
+# (N2 has 14 electrons -> 7 doubly occupied MOs -> 14 ones, 6 zeros.)
+N_electrons = 14
+N_occ = N_electrons ÷ 2
+hf_string = "1"^(2*N_occ) * "0"^(2*(N_orbs - N_occ))
 
 println("HF string length: ", length(hf_string))
 ket, _ = QuantumChemQC.string_to_ket(hf_string)
@@ -122,6 +124,7 @@ e0 = real(expectation_value(H, ket))
 println("|ψ0⟩: ", ket)
 
 # RHF energy from SCF calculation 
- @printf(" RHF energy (SCF): %12.8f \n", -107.49650051179788)
+ # (value from pyQCTools/QSP/small_molecules/N2_integrals/N2_STO-3G.out, same run as the npz)
+ @printf(" RHF energy (SCF): %12.8f \n", -107.495975030591)
 
-#dbf_gstate(H, N_total)
+dbf_gstate(H, ket)
