@@ -23,6 +23,7 @@ include("scf.jl")
 include("diis.jl")
 include("utils.jl")
 include("qubit_utils.jl")
+include("fcidump.jl")
 include("hamiltonians.jl")
 include("qsp.jl")
 

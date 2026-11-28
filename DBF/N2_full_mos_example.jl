@@ -59,11 +59,12 @@ function dbf_gstate(H::PauliSum{N, T}, ket::Ket{N}) where {N,T}
 
     H0 = deepcopy(H)
 
-    e1 = expectation_value(H,ket)
-    @printf(" Reference = %12.8f\n", e1)
+    ketzero=Ket(N,0)
+    e0 = expectation_value(H,ket)
+    @printf(" Reference = %12.8f\n", e0)
 
     println("\n ########### Beginning of vDBF calculation #############")
-    res = DBF.dbf_groundstate(H0, ket,
+    res = DBF.dbf_groundstate(H0, ketzero,
                     max_iter=max_iter,
                     conv_thresh= conv_thresh, 
                     operator_truncation = operator_truncation,
